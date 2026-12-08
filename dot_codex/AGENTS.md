@@ -10,7 +10,7 @@
 # GitHub Actions Workflow
 
 - workflow ファイル（`.github/workflows/*.yml`, `.github/workflows/*.yaml`）を作成・編集した後は、必ず `actionlint` を実行して構文エラーがないことを確認する
-- `actionlint` 実行後、`gh actions-lock <workflow-path>...` で GitHub Actions workflow lockfile（`.github/workflows/actions.lock`）を生成・更新し、`gh actions-lock --verify` が exit 0 になることを確認する。`pinact` は使わない
+- `actionlint` 実行後、`gh actions-lock <workflow-path>...` で GitHub Actions workflow lockfile（`.github/workflows/actions.lock`）を生成・更新し、`gh actions-lock --verify` が exit 0 になることを確認する
 - 新しいリポジトリに CI を構築する場合は、actionlint を実行する job を必ず含める。パターン:
 
 ```yaml

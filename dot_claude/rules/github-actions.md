@@ -6,7 +6,7 @@ paths:
 # GitHub Actions Workflow Style
 
 - workflow ファイルを作成・編集した後は、必ず `actionlint` を実行して構文エラーがないことを確認すること
-- `actionlint` 実行後、`gh actions-lock <workflow-path>...` で GitHub Actions workflow lockfile（`.github/workflows/actions.lock`）を生成・更新し、`gh actions-lock --verify` が exit 0 になることを確認すること。`pinact` は使わない
+- `actionlint` 実行後、`gh actions-lock <workflow-path>...` で GitHub Actions workflow lockfile（`.github/workflows/actions.lock`）を生成・更新し、`gh actions-lock --verify` が exit 0 になることを確認すること
 - 新しいリポジトリに CI を構築する場合は、actionlint を実行する job を必ず含めること。以下のパターンを使う:
 
 ```yaml
