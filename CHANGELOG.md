@@ -1,5 +1,9 @@
 # Changelog
 
+## [v1.0.15](https://github.com/whywaita/dotfiles/compare/v1.0.14...v1.0.15) - 2026-12-23
+
+- ci: attest release source archive by @whywaita in https://github.com/whywaita/dotfiles/pull/166
+
 ## [v1.0.14](https://github.com/whywaita/dotfiles/compare/v1.0.13...v1.0.14) - 2026-12-18
 
 - feat(pi): add worktree lifecycle wrapper by @whywaita in https://github.com/whywaita/dotfiles/pull/146
