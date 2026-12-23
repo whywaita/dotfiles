@@ -8,6 +8,8 @@ on:
 jobs:
   tagpr:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tagpr.outputs.tag }}
     permissions:
       contents: write
       pull-requests: write
@@ -25,3 +27,36 @@ jobs:
           MAJOR=$(echo "$TAG" | grep -oE '^v[0-9]+')
           git tag -f "$MAJOR" "$TAG"
           git push -f origin "$MAJOR"
+
+  # リリースしたタグのソース一式を tarball にし、ビルド来歴を attest してリリースに添付する。
+  # 検証は手元で:
+  #   gh attestation verify dotfiles-<tag>.tar.gz --repo whywaita/dotfiles --source-ref refs/tags/<tag>
+  attest:
+    needs: tagpr
+    if: needs.tagpr.outputs.tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.tagpr.outputs.tag }}
+          persist-credentials: false
+      - name: Create source archive
+        env:
+          TAG: ${{ needs.tagpr.outputs.tag }}
+        run: |
+          ARCHIVE="dotfiles-${TAG}.tar.gz"
+          git archive --format=tar.gz --prefix="dotfiles-${TAG}/" -o "$ARCHIVE" HEAD
+          sha256sum "$ARCHIVE" > "${ARCHIVE}.sha256"
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dotfiles-${{ needs.tagpr.outputs.tag }}.tar.gz
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.tagpr.outputs.tag }}
+        run: gh release upload "$TAG" "dotfiles-${TAG}.tar.gz" "dotfiles-${TAG}.tar.gz.sha256" --clobber
